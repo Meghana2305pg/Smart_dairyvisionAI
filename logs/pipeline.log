@@ -1,90 +1,90 @@
-2026-11-19 23:21:17,575  INFO      
+2026-11-20 21:31:25,221  INFO      
 ======================================================================
   STEP 1: Real-time weather fetch (Open-Meteo API)
 ======================================================================
-2026-11-19 23:21:17,577  INFO      [Weather] Requesting: https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m&wind_speed_unit=ms
-2026-11-19 23:21:18,926  INFO      [Weather] OK  — Temp: 20.8°C  Humidity: 48.0%
-2026-11-19 23:21:18,930  INFO      Ambient conditions: 20.8°C  48.0% RH
-2026-11-19 23:21:18,932  INFO      
+2026-11-20 21:31:25,222  INFO      [Weather] Requesting: https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m&wind_speed_unit=ms
+2026-11-20 21:31:26,386  INFO      [Weather] OK  — Temp: 23.8°C  Humidity: 45.0%
+2026-11-20 21:31:26,388  INFO      Ambient conditions: 23.8°C  45.0% RH
+2026-11-20 21:31:26,388  INFO      
 ======================================================================
   STEP 2: Data loading, merging & cleaning
 ======================================================================
-2026-11-19 23:21:18,995  INFO      Disease dataset  : 3000 rows × 6 cols
-2026-11-19 23:21:18,997  INFO      Yield dataset    : 3000 rows × 4 cols
-2026-11-19 23:21:19,028  INFO      After inner join : 3000 rows × 9 cols
-2026-11-19 23:21:19,039  INFO      Health label: 35.2% diseased
-2026-11-19 23:21:19,087  INFO      After clean      : 3000 rows (dropped 0)
-2026-11-19 23:21:19,089  INFO      
+2026-11-20 21:31:26,425  INFO      Disease dataset  : 3000 rows × 6 cols
+2026-11-20 21:31:26,425  INFO      Yield dataset    : 3000 rows × 4 cols
+2026-11-20 21:31:26,444  INFO      After inner join : 3000 rows × 9 cols
+2026-11-20 21:31:26,456  INFO      Health label: 35.2% diseased
+2026-11-20 21:31:26,500  INFO      After clean      : 3000 rows (dropped 0)
+2026-11-20 21:31:26,501  INFO      
 ======================================================================
   STEP 3: Feature engineering (THI, feed/weight ratio, weather)
 ======================================================================
-2026-11-19 23:21:19,142  INFO      Weather assigned (seasonal) — Temp: 34.5 ± 8.9°C (18.0–52.0)  Humidity: 73.9 ± 16.9% (40.0–98.0)
-2026-11-19 23:21:19,154  INFO      THI range        : 63.4 – 124.8  (mean 88.3)
-2026-11-19 23:21:19,180  INFO      THI stress dist  :
+2026-11-20 21:31:26,519  INFO      Weather assigned (seasonal) — Temp: 34.5 ± 8.9°C (18.0–52.0)  Humidity: 73.9 ± 16.9% (40.0–98.0)
+2026-11-20 21:31:26,524  INFO      THI range        : 63.4 – 124.8  (mean 88.3)
+2026-11-20 21:31:26,531  INFO      THI stress dist  :
 thi
 Emergency    1299
 Severe        908
 Moderate      536
 Mild          257
 No Stress       0
-2026-11-19 23:21:19,181  INFO      
+2026-11-20 21:31:26,532  INFO      
 New engineered features created:
-2026-11-19 23:21:19,183  INFO        feed_weight_ratio        : mean=0.0430  std=0.0120
-2026-11-19 23:21:19,185  INFO        temp_humidity            : mean=2488.3343  std=738.2167
-2026-11-19 23:21:19,188  INFO        thi_squared              : mean=7962.0374  std=2388.0810
-2026-11-19 23:21:19,190  INFO        feed_thi_interaction     : mean=2037.3416  std=563.3795
-2026-11-19 23:21:19,204  INFO        age_weight_ratio         : mean=0.1223  std=0.0618
-2026-11-19 23:21:19,220  INFO      Feature matrix   : 3000 rows × 12 cols
-2026-11-19 23:21:19,222  INFO      Target stats     : mean=21.20  std=2.78  min=11.51  max=29.34
-2026-11-19 23:21:19,352  INFO      Engineered dataset saved -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\engineered_dataset.csv
-2026-11-19 23:21:19,352  INFO      Final feature matrix: 3000 rows × 12 features
-2026-11-19 23:21:19,354  INFO      Features: ['age', 'weight', 'health_status', 'feed', 'temperature', 'humidity', 'thi', 'feed_weight_ratio', 'temp_humidity', 'thi_squared', 'feed_thi_interaction', 'age_weight_ratio']
-2026-11-19 23:21:19,355  INFO      
+2026-11-20 21:31:26,533  INFO        feed_weight_ratio        : mean=0.0430  std=0.0120
+2026-11-20 21:31:26,534  INFO        temp_humidity            : mean=2488.3343  std=738.2167
+2026-11-20 21:31:26,537  INFO        thi_squared              : mean=7962.0374  std=2388.0810
+2026-11-20 21:31:26,539  INFO        feed_thi_interaction     : mean=2037.3416  std=563.3795
+2026-11-20 21:31:26,541  INFO        age_weight_ratio         : mean=0.1223  std=0.0618
+2026-11-20 21:31:26,554  INFO      Feature matrix   : 3000 rows × 12 cols
+2026-11-20 21:31:26,555  INFO      Target stats     : mean=21.20  std=2.78  min=11.51  max=29.34
+2026-11-20 21:31:26,645  INFO      Engineered dataset saved -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\engineered_dataset.csv
+2026-11-20 21:31:26,647  INFO      Final feature matrix: 3000 rows × 12 features
+2026-11-20 21:31:26,648  INFO      Features: ['age', 'weight', 'health_status', 'feed', 'temperature', 'humidity', 'thi', 'feed_weight_ratio', 'temp_humidity', 'thi_squared', 'feed_thi_interaction', 'age_weight_ratio']
+2026-11-20 21:31:26,648  INFO      
 ======================================================================
   STEP 4: Cross-validated model training + statistical selection
 ======================================================================
-2026-11-19 23:21:23,419  INFO      === Loading data ===
-2026-11-19 23:21:23,425  INFO      Disease dataset  : 3000 rows × 6 cols
-2026-11-19 23:21:23,426  INFO      Yield dataset    : 3000 rows × 4 cols
-2026-11-19 23:21:23,430  INFO      After inner join : 3000 rows × 9 cols
-2026-11-19 23:21:23,434  INFO      Health label: 35.2% diseased
-2026-11-19 23:21:23,446  INFO      After clean      : 3000 rows (dropped 0)
-2026-11-19 23:21:23,448  INFO      [Weather] Requesting: https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m&wind_speed_unit=ms
-2026-11-19 23:21:24,448  INFO      [Weather] OK  — Temp: 20.8°C  Humidity: 48.0%
-2026-11-19 23:21:24,487  INFO      Weather assigned (seasonal) — Temp: 34.5 ± 8.9°C (18.0–52.0)  Humidity: 73.9 ± 16.9% (40.0–98.0)
-2026-11-19 23:21:24,499  INFO      THI range        : 63.4 – 124.8  (mean 88.3)
-2026-11-19 23:21:24,508  INFO      THI stress dist  :
+2026-11-20 21:31:41,069  INFO      === Loading data ===
+2026-11-20 21:31:41,075  INFO      Disease dataset  : 3000 rows × 6 cols
+2026-11-20 21:31:41,076  INFO      Yield dataset    : 3000 rows × 4 cols
+2026-11-20 21:31:41,080  INFO      After inner join : 3000 rows × 9 cols
+2026-11-20 21:31:41,082  INFO      Health label: 35.2% diseased
+2026-11-20 21:31:41,090  INFO      After clean      : 3000 rows (dropped 0)
+2026-11-20 21:31:41,090  INFO      [Weather] Requesting: https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m&wind_speed_unit=ms
+2026-11-20 21:31:41,898  INFO      [Weather] OK  — Temp: 23.8°C  Humidity: 45.0%
+2026-11-20 21:31:41,919  INFO      Weather assigned (seasonal) — Temp: 34.5 ± 8.9°C (18.0–52.0)  Humidity: 73.9 ± 16.9% (40.0–98.0)
+2026-11-20 21:31:41,933  INFO      THI range        : 63.4 – 124.8  (mean 88.3)
+2026-11-20 21:31:41,938  INFO      THI stress dist  :
 thi
 Emergency    1299
 Severe        908
 Moderate      536
 Mild          257
 No Stress       0
-2026-11-19 23:21:24,509  INFO      
+2026-11-20 21:31:41,941  INFO      
 New engineered features created:
-2026-11-19 23:21:24,515  INFO        feed_weight_ratio        : mean=0.0430  std=0.0120
-2026-11-19 23:21:24,518  INFO        temp_humidity            : mean=2488.3343  std=738.2167
-2026-11-19 23:21:24,521  INFO        thi_squared              : mean=7962.0374  std=2388.0810
-2026-11-19 23:21:24,522  INFO        feed_thi_interaction     : mean=2037.3416  std=563.3795
-2026-11-19 23:21:24,523  INFO        age_weight_ratio         : mean=0.1223  std=0.0618
-2026-11-19 23:21:24,538  INFO      Feature matrix   : 3000 rows × 12 cols
-2026-11-19 23:21:24,540  INFO      Target stats     : mean=21.20  std=2.78  min=11.51  max=29.34
-2026-11-19 23:21:24,632  INFO      Engineered dataset saved -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\engineered_dataset.csv
-2026-11-19 23:21:24,632  INFO      Features  : ['age', 'weight', 'health_status', 'feed', 'temperature', 'humidity', 'thi', 'feed_weight_ratio', 'temp_humidity', 'thi_squared', 'feed_thi_interaction', 'age_weight_ratio']
-2026-11-19 23:21:24,633  INFO      Samples   : 3000
-2026-11-19 23:21:24,634  INFO      Target    : mean=21.20  std=2.78
-2026-11-19 23:21:24,634  INFO      === Hyperparameter tuning (RandomizedSearchCV) ===
-2026-11-19 23:21:24,635  INFO        Tuning XGBoost ...
-2026-11-19 23:22:03,277  INFO        Best XGBoost params: {'subsample': 0.8, 'reg_lambda': 2.0, 'reg_alpha': 0.5, 'n_estimators': 300, 'min_child_weight': 1, 'max_depth': 3, 'learning_rate': 0.01, 'colsample_bytree': 1.0}  (CV R²=0.1804)
-2026-11-19 23:22:03,278  INFO        Tuning Random Forest ...
-2026-11-19 23:23:16,801  INFO        Best Random Forest params: {'n_estimators': 400, 'min_samples_leaf': 4, 'max_features': 'sqrt', 'max_depth': 8}  (CV R²=0.1684)
-2026-11-19 23:23:16,862  INFO      === 5-fold cross-validation ===
-2026-11-19 23:23:17,050  INFO        Naive Baseline         R²=-0.0042 ± 0.0036   MAE=2.234 ± 0.069   RMSE=2.784 ± 0.075
-2026-11-19 23:23:17,354  INFO        Linear Regression      R²=0.1599 ± 0.0180   MAE=2.017 ± 0.056   RMSE=2.546 ± 0.062
-2026-11-19 23:23:17,782  INFO        Decision Tree          R²=0.0049 ± 0.0285   MAE=2.191 ± 0.093   RMSE=2.772 ± 0.099
-2026-11-19 23:23:30,517  INFO        Random Forest          R²=0.1684 ± 0.0142   MAE=2.009 ± 0.069   RMSE=2.534 ± 0.076
-2026-11-19 23:23:32,232  INFO        XGBoost                R²=0.1800 ± 0.0091   MAE=1.991 ± 0.062   RMSE=2.516 ± 0.068
-2026-11-19 23:23:32,294  INFO      
+2026-11-20 21:31:41,942  INFO        feed_weight_ratio        : mean=0.0430  std=0.0120
+2026-11-20 21:31:41,943  INFO        temp_humidity            : mean=2488.3343  std=738.2167
+2026-11-20 21:31:41,946  INFO        thi_squared              : mean=7962.0374  std=2388.0810
+2026-11-20 21:31:41,948  INFO        feed_thi_interaction     : mean=2037.3416  std=563.3795
+2026-11-20 21:31:41,950  INFO        age_weight_ratio         : mean=0.1223  std=0.0618
+2026-11-20 21:31:41,956  INFO      Feature matrix   : 3000 rows × 12 cols
+2026-11-20 21:31:41,963  INFO      Target stats     : mean=21.20  std=2.78  min=11.51  max=29.34
+2026-11-20 21:31:42,033  INFO      Engineered dataset saved -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\engineered_dataset.csv
+2026-11-20 21:31:42,035  INFO      Features  : ['age', 'weight', 'health_status', 'feed', 'temperature', 'humidity', 'thi', 'feed_weight_ratio', 'temp_humidity', 'thi_squared', 'feed_thi_interaction', 'age_weight_ratio']
+2026-11-20 21:31:42,036  INFO      Samples   : 3000
+2026-11-20 21:31:42,037  INFO      Target    : mean=21.20  std=2.78
+2026-11-20 21:31:42,038  INFO      === Hyperparameter tuning (RandomizedSearchCV) ===
+2026-11-20 21:31:42,038  INFO        Tuning XGBoost ...
+2026-11-20 21:32:24,786  INFO        Best XGBoost params: {'subsample': 0.8, 'reg_lambda': 2.0, 'reg_alpha': 0.5, 'n_estimators': 300, 'min_child_weight': 1, 'max_depth': 3, 'learning_rate': 0.01, 'colsample_bytree': 1.0}  (CV R²=0.1804)
+2026-11-20 21:32:24,789  INFO        Tuning Random Forest ...
+2026-11-20 21:33:23,896  INFO        Best Random Forest params: {'n_estimators': 400, 'min_samples_leaf': 4, 'max_features': 'sqrt', 'max_depth': 8}  (CV R²=0.1684)
+2026-11-20 21:33:24,126  INFO      === 5-fold cross-validation ===
+2026-11-20 21:33:24,267  INFO        Naive Baseline         R²=-0.0042 ± 0.0036   MAE=2.234 ± 0.069   RMSE=2.784 ± 0.075
+2026-11-20 21:33:24,480  INFO        Linear Regression      R²=0.1599 ± 0.0180   MAE=2.017 ± 0.056   RMSE=2.546 ± 0.062
+2026-11-20 21:33:24,821  INFO        Decision Tree          R²=0.0049 ± 0.0285   MAE=2.191 ± 0.093   RMSE=2.772 ± 0.099
+2026-11-20 21:33:34,838  INFO        Random Forest          R²=0.1684 ± 0.0142   MAE=2.009 ± 0.069   RMSE=2.534 ± 0.076
+2026-11-20 21:33:35,999  INFO        XGBoost                R²=0.1800 ± 0.0091   MAE=1.991 ± 0.062   RMSE=2.516 ± 0.068
+2026-11-20 21:33:36,062  INFO      
 === Model ranking by mean CV R² ===
                        mean       std
 Model                                
@@ -93,44 +93,38 @@ Random Forest      0.168352  0.015921
 Linear Regression  0.159933  0.020098
 Decision Tree      0.004933  0.031832
 Naive Baseline    -0.004192  0.004017
-2026-11-19 23:23:32,297  INFO      
+2026-11-20 21:33:36,065  INFO      
 === Wilcoxon signed-rank test (best vs. others) ===
-2026-11-19 23:23:32,486  INFO      
+2026-11-20 21:33:36,113  INFO      
 Best model: XGBoost
-2026-11-19 23:23:32,910  INFO      
+2026-11-20 21:33:36,385  INFO      
 ======================================================================
   STEP 5: Model evaluation, diagnostics & plots
 ======================================================================
-2026-11-19 23:23:34,485  INFO      === Loading data ===
-2026-11-19 23:23:34,498  INFO      Disease dataset  : 3000 rows × 6 cols
-2026-11-19 23:23:34,498  INFO      Yield dataset    : 3000 rows × 4 cols
-2026-11-19 23:23:34,503  INFO      After inner join : 3000 rows × 9 cols
-2026-11-19 23:23:34,506  INFO      Health label: 35.2% diseased
-2026-11-19 23:23:34,519  INFO      After clean      : 3000 rows (dropped 0)
-2026-11-19 23:23:34,520  INFO      [Weather] Requesting: https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m&wind_speed_unit=ms
-2026-11-19 23:23:39,731  INFO      [Weather] OK  — Temp: 20.8°C  Humidity: 48.0%
-2026-11-19 23:23:39,747  INFO      Weather assigned (seasonal) — Temp: 34.5 ± 8.9°C (18.0–52.0)  Humidity: 73.9 ± 16.9% (40.0–98.0)
-2026-11-19 23:23:39,752  INFO      THI range        : 63.4 – 124.8  (mean 88.3)
-2026-11-19 23:23:39,757  INFO      THI stress dist  :
+2026-11-20 21:33:39,692  INFO      === Loading data ===
+2026-11-20 21:33:39,721  INFO      Disease dataset  : 3000 rows × 6 cols
+2026-11-20 21:33:39,723  INFO      Yield dataset    : 3000 rows × 4 cols
+2026-11-20 21:33:39,728  INFO      After inner join : 3000 rows × 9 cols
+2026-11-20 21:33:39,734  INFO      Health label: 35.2% diseased
+2026-11-20 21:33:39,755  INFO      After clean      : 3000 rows (dropped 0)
+2026-11-20 21:33:39,756  INFO      [Weather] Requesting: https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m&wind_speed_unit=ms
+2026-11-20 21:33:40,931  INFO      [Weather] OK  — Temp: 23.8°C  Humidity: 45.0%
+2026-11-20 21:33:40,946  INFO      Weather assigned (seasonal) — Temp: 34.5 ± 8.9°C (18.0–52.0)  Humidity: 73.9 ± 16.9% (40.0–98.0)
+2026-11-20 21:33:40,951  INFO      THI range        : 63.4 – 124.8  (mean 88.3)
+2026-11-20 21:33:40,955  INFO      THI stress dist  :
 thi
 Emergency    1299
 Severe        908
 Moderate      536
 Mild          257
 No Stress       0
-2026-11-19 23:23:39,759  INFO      
+2026-11-20 21:33:40,957  INFO      
 New engineered features created:
-2026-11-19 23:23:39,760  INFO        feed_weight_ratio        : mean=0.0430  std=0.0120
-2026-11-19 23:23:39,762  INFO        temp_humidity            : mean=2488.3343  std=738.2167
-2026-11-19 23:23:39,762  INFO        thi_squared              : mean=7962.0374  std=2388.0810
-2026-11-19 23:23:39,763  INFO        feed_thi_interaction     : mean=2037.3416  std=563.3795
-2026-11-19 23:23:39,763  INFO        age_weight_ratio         : mean=0.1223  std=0.0618
-2026-11-19 23:23:39,775  INFO      Feature matrix   : 3000 rows × 12 cols
-2026-11-19 23:23:39,782  INFO      Target stats     : mean=21.20  std=2.78  min=11.51  max=29.34
-2026-11-19 23:23:39,848  INFO      Engineered dataset saved -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\engineered_dataset.csv
-2026-11-19 23:23:42,432  INFO      Saved publication figure -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\model_test_error_metrics.png
-2026-11-19 23:23:42,432  INFO      Saved publication figure -> C:\Users\megha\projects\Smart_dairyvisionAI\research_outputs\figures\model_test_error_metrics.png
-2026-11-19 23:23:42,432  INFO      Saved research table -> C:\Users\megha\projects\Smart_dairyvisionAI\research_outputs\tables\model_test_error_metrics.csv
-2026-11-19 23:23:43,392  INFO      Saved model comparison R2 figure -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\model_comparison_r2.png
-2026-11-19 23:23:43,392  INFO      Saved model comparison R2 figure -> C:\Users\megha\projects\Smart_dairyvisionAI\research_outputs\figures\model_comparison_r2.png
-2026-11-19 23:23:43,420  INFO      Loaded model: XGBRegressor
+2026-11-20 21:33:40,958  INFO        feed_weight_ratio        : mean=0.0430  std=0.0120
+2026-11-20 21:33:40,958  INFO        temp_humidity            : mean=2488.3343  std=738.2167
+2026-11-20 21:33:40,959  INFO        thi_squared              : mean=7962.0374  std=2388.0810
+2026-11-20 21:33:40,963  INFO        feed_thi_interaction     : mean=2037.3416  std=563.3795
+2026-11-20 21:33:40,963  INFO        age_weight_ratio         : mean=0.1223  std=0.0618
+2026-11-20 21:33:40,972  INFO      Feature matrix   : 3000 rows × 12 cols
+2026-11-20 21:33:40,973  INFO      Target stats     : mean=21.20  std=2.78  min=11.51  max=29.34
+2026-11-20 21:33:41,039  INFO      Engineered dataset saved -> C:\Users\megha\projects\Smart_dairyvisionAI\outputs\engineered_dataset.csv

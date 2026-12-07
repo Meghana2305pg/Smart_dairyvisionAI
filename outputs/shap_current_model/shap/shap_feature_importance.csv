@@ -1,0 +1,13 @@
+feature,mean_abs_shap
+weight,0.80487233
+age,0.32048982
+age_weight_ratio,0.11373103
+feed_thi_interaction,0.037327047
+feed,0.021039883
+feed_weight_ratio,0.015225219
+humidity,0.011410742
+temperature,0.010958378
+temp_humidity,0.008183287
+thi,0.004824764
+health_status,0.00079393206
+thi_squared,0.0
